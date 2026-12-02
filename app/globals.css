@@ -141,6 +141,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .result { margin-top: 25px; padding: 18px 20px; display: grid; grid-template-columns: 70px 1fr; gap: 18px; background: var(--accent); }
 .result span { font-size: .875rem; font-weight: 650; }
 .result strong { font-size: 1rem; line-height: 1.7; }
+.project-store-link { display: inline-block; margin-top: 12px; padding-block: 6px; text-decoration: underline; text-underline-offset: .2em; }
 .tags { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
 .tags li { padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: .875rem; overflow-wrap: anywhere; }
 

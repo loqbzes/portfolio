@@ -10,12 +10,13 @@ assert.equal(articles.length, portfolio.projects.length);
 assert.equal(articles.length, 7);
 assert(articles.slice(0, 6).every(article => article.includes('class="project-highlight"')));
 const game = articles.at(-1);
-for (const text of ['겨울의 안쪽 / Inside Winter', '개인 프로젝트', '2026.09 — 개발 중', '덱빌딩', 'Codex를 활용해', '주요 기여', '현재 상태', '상용화를 위한 행정 절차', ...portfolio.projects.at(-1).caseStudy.flowTitles]) {
+for (const text of ['겨울의 안쪽 / Inside Winter', '개인 프로젝트', '2026.09 — 2026.11', '덱빌딩', 'Codex를 활용해', '주요 기여', '12월에 Windows 버전을 스토브에 출시했습니다.', 'href="https://store.onstove.com/ko/games/106852"', ...portfolio.projects.at(-1).caseStudy.flowTitles]) {
   assert(game.includes(text), `Missing game content: ${text}`);
 }
 assert(!game.includes('project-highlight'));
 assert(!game.includes('도입 결과'));
 assert(!game.includes('정식 출시 전 안정화'));
+assert(!game.includes('상용화를 위한 행정 절차'));
 assert.equal((game.match(/class="flow-step"/g) ?? []).length, 5);
 assert.equal((html.match(/PDF 다운로드/g) ?? []).length, 1);
 const api = await fetch(`${origin}/api/portfolio`, { cache: 'no-store' });

@@ -264,6 +264,7 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
       section('수행 업무', project.work);
       if (project.result) highlight(project.result);
     }
+    if (project.storeLink) link(project.storeLink.label, project.storeLink.url);
     tags(project.stack);
   }
 

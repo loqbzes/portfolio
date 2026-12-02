@@ -135,6 +135,7 @@ export default function Home() {
                   )}
                 </>
               )}
+              {project.storeLink && <a className="project-store-link" href={project.storeLink.url}>{project.storeLink.label}</a>}
               <ul className="tags" aria-label={`${project.title} 기술 스택`}>
                 {project.stack.map((item) => <li key={item}>{item}</li>)}
               </ul>

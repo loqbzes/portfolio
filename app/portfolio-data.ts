@@ -2,6 +2,7 @@ export type Project = {
   period: string;
   title: string;
   category?: string;
+  storeLink?: { label: string; url: string };
   work: string[];
   result?: string;
   stack: string[];
@@ -208,9 +209,10 @@ export const projects: Project[] = [
     },
   },
   {
-    period: '2026.09 — 개발 중',
+    period: '2026.09 — 2026.11',
     title: '겨울의 안쪽 / Inside Winter',
     category: '개인 프로젝트',
+    storeLink: { label: '스토브에서 게임 보기', url: 'https://store.onstove.com/ko/games/106852' },
     work: [
       '덱빌딩과 이야기 선택을 결합한 PC 게임의 기획·규칙·스토리 방향 결정 및 플레이테스트·검수',
     ],
@@ -240,9 +242,9 @@ export const projects: Project[] = [
         '이미지·음악 자산 분리와 모드·언어팩 지원 범위를 정하고, 기존 성능과 저장 호환성을 유지하도록 요구했습니다. 개발용 기능과 일반 실행판에 공개할 기능을 구분했습니다.',
         '분기 이동, 반복 플레이, 카드 사용, 저장 과정의 지연과 오류를 발견하고 재현 조건을 제시했습니다. 수정에 따른 기록 손상과 기능 회귀를 확인하도록 검증 범위를 정했습니다.',
       ],
-      outcomesLabel: '현재 상태',
+      outcomesLabel: '출시',
       outcomes: [
-        'Windows 플레이 가능 버전을 제작했으며, 상용화를 위한 행정 절차를 진행하고 있습니다.',
+        '2026년 11월에 개발을 마치고, 12월에 Windows 버전을 스토브에 출시했습니다.',
       ],
     },
   },

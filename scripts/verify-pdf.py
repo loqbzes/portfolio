@@ -26,6 +26,8 @@ for project in data['projects']:
     if project.get('category'):
         expected.append(project['category'])
     expected.extend(project['stack'])
+    if project.get('storeLink'):
+        expected.append(project['storeLink']['label'])
     study = project.get('caseStudy')
     if study:
         for key, value in study.items():
@@ -66,5 +68,8 @@ with pdfplumber.open(request['path']) as pdf:
 
 links = [a.get_object().get('/A', {}).get('/URI') for page in reader.pages for a in page.get('/Annots', [])]
 assert data['profile']['siteUrl'] in links
+for project in data['projects']:
+    if project.get('storeLink'):
+        assert project['storeLink']['url'] in links, 'Missing store link annotation'
 assert f"mailto:{data['profile']['email']}" in links
 print(f'PASS: {len(expected)} content checks; {len(reader.pages)} A4 pages; embedded fonts, links and page bounds.')
