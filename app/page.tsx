@@ -67,16 +67,17 @@ export default function Home() {
               )}
               {project.caseStudy ? (
                 <div className="case-study">
+                  {project.caseStudy.metrics && (
+                    <dl className="case-metrics">
+                      {project.caseStudy.metrics.map(({ label, value }) => (
+                        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                      ))}
+                    </dl>
+                  )}
                   {project.caseStudy.background && (
                     <section className="case-background">
                       <h4>프로젝트 범위</h4>
                       <p className="case-single">{project.caseStudy.background}</p>
-                    </section>
-                  )}
-                  {project.caseStudy.history && (
-                    <section className="case-operations">
-                      <h4>리뉴얼 전 개발·개선</h4>
-                      <ul>{project.caseStudy.history.map((item) => <li key={item}>{item}</li>)}</ul>
                     </section>
                   )}
                   <div className="case-overview">
@@ -89,6 +90,12 @@ export default function Home() {
                       <p className="case-single">{project.caseStudy.ownership[0]}</p>
                     </section>
                   </div>
+                  {project.caseStudy.engineering && (
+                    <section className="case-operations">
+                      <h4>태스크 설계와 리팩토링</h4>
+                      <ul>{project.caseStudy.engineering.map((item) => <li key={item}>{item}</li>)}</ul>
+                    </section>
+                  )}
                   {project.caseStudy.flow && (
                     <section>
                       <h4>{project.caseStudy.flowLabel ?? '처리 구조'}</h4>

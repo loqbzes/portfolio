@@ -100,11 +100,14 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
   }
 
   // Measured panels keep the site's visual hierarchy without rasterizing text.
-  function cards(groups: { label: string; items: string[] }[], fill = WHITE) {
+  function cards(groups: { label: string; items: string[] }[], fill = WHITE, metrics = false) {
     const gutter = 12;
     const width = (CONTENT - gutter * (groups.length - 1)) / groups.length;
-    const options = { size: 10, width: width - 28, gap: 5 };
-    const height = 37 + Math.max(...groups.map(group => group.items.reduce((sum, text) => sum + measure(text, options), 0)));
+    const options = { size: metrics ? 15 : 10, bold: metrics, width: width - 28, gap: 5 };
+    const labelOptions = { bold: !metrics, size: metrics ? 8.5 : 10, color: metrics ? MUTED : INK, width: width - 28, gap: 7 };
+    const height = 16 + Math.max(...groups.map(group =>
+      measure(group.label, labelOptions) + group.items.reduce((sum, text) => sum + measure(text, options), 0)
+    ));
     // Future long content falls back to flowing sections rather than overflowing a card.
     if (height > HEIGHT - 150) {
       for (const group of groups) section(group.label, group.items);
@@ -116,7 +119,7 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
       const indent = index * (width + gutter);
       page.drawRectangle({ x: MARGIN + indent, y: top - height, width, height, color: fill, borderColor: LINE, borderWidth: .6 });
       y = top - 11;
-      paragraph(group.label, { bold: true, size: 10, indent: indent + 14, width: width - 28, gap: 7 });
+      paragraph(group.label, { ...labelOptions, indent: indent + 14 });
       for (const text of group.items) paragraph(text, { ...options, indent: indent + 14 });
     });
     y = top - height - 12;
@@ -222,20 +225,23 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
     if (study) {
       const remainingOutcomes = study.outcomes.slice(study.showHighlight === false ? 0 : 1);
       if (study.showHighlight !== false && study.outcomes.length) highlight(study.outcomes[0]);
+      if (study.metrics?.length) {
+        cards(study.metrics.map(({ label, value }) => ({ label, items: [value] })), WHITE, true);
+      }
       if (study.background) {
         cards([{ label: '프로젝트 범위', items: [study.background] }], PANEL);
       }
-      if (study.history) section('리뉴얼 전 개발·개선', study.history);
       cards([
         { label: study.problemLabel ?? '기존 문제', items: study.problem },
         { label: '담당 범위', items: study.ownership },
       ]);
+      if (study.engineering) section('태스크 설계와 리팩토링', study.engineering);
       if (study.flow?.length) {
         // Long renewal studies split at a section boundary, not before a short appendix.
         const flowHeight = 30 + study.flow.reduce((sum, text, step) => sum + measure(text, { indent: 34 }) + (study.flowTitles?.[step] ? measure(study.flowTitles[step], { indent: 34, bold: true }) : 0) + 8, 0);
         const tailHeight = 110 + (study.operations ?? []).concat(remainingOutcomes)
           .reduce((sum, text) => sum + measure(text, { width: CONTENT - 28 }), 0);
-        if (study.history?.length && y - flowHeight - tailHeight < BOTTOM) newPage(true);
+        if (study.engineering?.length && y - flowHeight - tailHeight < BOTTOM) newPage(true);
         heading(study.flowLabel ?? '처리 구조', study.flow[0]);
         for (const [step, text] of study.flow.entries()) {
           const title = study.flowTitles?.[step];

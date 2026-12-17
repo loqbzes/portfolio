@@ -118,6 +118,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .work-list { padding-left: 1.15rem; }
 .work-list li { margin-bottom: 9px; padding-left: 8px; color: #3f3f3a; font-size: 1rem; line-height: 1.7; word-break: keep-all; }
 .case-study { display: grid; gap: 38px; }
+.case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.case-metrics div { padding: 16px; border: 1px solid var(--line); background: #fffefa; display: grid; align-content: space-between; gap: 8px; }
+.case-metrics dt { font-size: .875rem; color: var(--muted); word-break: keep-all; }
+.case-metrics dd { margin: 0; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: -.04em; word-break: keep-all; }
 .case-study section { padding-top: 22px; border-top: 1px solid var(--text); }
 .case-background { padding: 24px !important; background: var(--panel); border-top: 0 !important; }
 .case-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -135,7 +139,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .flow-guardrails ul, .case-operations ul, .case-outcome ul { margin: 0; padding-left: 1rem; }
 .flow-guardrails li { margin-bottom: 7px; color: #4a4a44; font-size: 1rem; line-height: 1.7; }
 .case-operations { padding: 24px !important; background: var(--panel); border-top: 0 !important; }
-.case-operations li { margin-bottom: 9px; color: #353530; font-size: 1rem; line-height: 1.7; }
+.case-operations li { margin-bottom: 9px; color: #353530; font-size: 1rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
 .case-outcome { padding: 24px !important; background: var(--panel); border-top: 0 !important; }
 .case-outcome li { margin-bottom: 10px; color: #252520; font-size: 1rem; line-height: 1.7; word-break: keep-all; }
 .result { margin-top: 25px; padding: 18px 20px; display: grid; grid-template-columns: 70px 1fr; gap: 18px; background: var(--accent); }
@@ -184,6 +188,12 @@ footer { min-height: 90px; padding: 20px max(32px, calc((100vw - 1180px) / 2)); 
   .plain-list.compact { grid-template-columns: 1fr; }
   .contact { padding: 0; }
   .contact-info a { grid-template-columns: 72px 1fr; }
+}
+
+@media (max-width: 600px), (min-width: 801px) and (max-width: 950px) {
+  .case-metrics { grid-template-columns: 1fr; gap: 6px; }
+  .case-metrics div { display: flex; justify-content: space-between; align-items: center; padding: 14px; }
+  .case-metrics dd { flex: none; }
 }
 
 @media (max-width: 520px) {

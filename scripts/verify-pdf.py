@@ -31,7 +31,10 @@ for project in data['projects']:
     study = project.get('caseStudy')
     if study:
         for key, value in study.items():
-            if isinstance(value, list):
+            if key == 'metrics':
+                for metric in value:
+                    expected.extend([metric['label'], metric['value']])
+            elif isinstance(value, list):
                 expected.extend(value)
             elif isinstance(value, str):
                 expected.append(value)
