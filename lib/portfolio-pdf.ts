@@ -214,13 +214,36 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
 
   for (const [index, project] of data.projects.entries()) {
     context = project.title;
-    newPage();
+    const study = project.caseStudy;
+    const releaseLink = study ? undefined : project.storeLink;
+    const titleStyle = { size: releaseLink ? 19 : 23, bold: true, gap: 12 };
+    const stackText = project.stack.join(' · ');
+    if (releaseLink) {
+      // Keep a short release entry together when it fits below the previous project.
+      const entryHeight = 38 + measure(project.title, titleStyle)
+        + project.work.reduce((sum, item) => sum + measure(item), 0)
+        + (project.result ? measure(project.result, { bold: true }) : 0)
+        + measure(releaseLink.label, { size: 9, gap: 3 })
+        + measure(stackText, { size: 9 });
+      if (y - 36 - entryHeight < BOTTOM) newPage();
+      else {
+        y -= 16;
+        page.drawLine({ start: { x: MARGIN, y }, end: { x: WIDTH - MARGIN, y }, color: LINE, thickness: 1 });
+        y -= 20;
+      }
+    } else newPage();
     page.drawRectangle({ x: MARGIN, y: y - 22, width: 85, height: 23, color: INK });
     page.drawText(`PROJECT ${String(index + 1).padStart(2, '0')}`, { x: MARGIN + 10, y: y - 14, font: bold, size: 9, color: ACCENT });
     page.drawText(clean(`${project.category ? project.category + ' · ' : ''}${project.period}`), { x: MARGIN + 100, y: y - 14, font: regular, size: 9, color: MUTED });
     y -= 38;
-    paragraph(project.title, { size: 23, bold: true, gap: 12 });
-    const study = project.caseStudy;
+    paragraph(project.title, titleStyle);
+    if (releaseLink) {
+      if (project.result) paragraph(project.result, { bold: true });
+      link(releaseLink.label, releaseLink.url);
+      for (const item of project.work) paragraph(item);
+      paragraph(stackText, { size: 9, color: MUTED });
+      continue;
+    }
     if (study) {
       const remainingOutcomes = study.outcomes.slice(study.showHighlight === false ? 0 : 1);
       if (study.showHighlight !== false && study.outcomes.length) highlight(study.outcomes[0]);

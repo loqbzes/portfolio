@@ -133,12 +133,12 @@ export default function Home() {
                 </div>
               ) : (
                 <>
-                  <h4>수행 업무</h4>
+                  <h4>{project.storeLink ? '기획 및 검수' : '수행 업무'}</h4>
                   <ul className="work-list">
                     {project.work.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                   {project.result && (
-                    <div className="result"><span>결과</span><strong>{project.result}</strong></div>
+                    <div className="result"><span>{project.storeLink ? '출시' : '결과'}</span><strong>{project.result}</strong></div>
                   )}
                 </>
               )}
