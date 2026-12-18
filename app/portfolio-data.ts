@@ -81,6 +81,57 @@ export const projects: Project[] = [
     },
   },
   {
+    period: '2017.04 — 2023.07',
+    title: '더존 SmartA ERP 자동화 봇 개발',
+    work: [
+      '회사 설립 단계부터 각종 SmartA ERP 작업을 자동화하는 시스템 개발',
+    ],
+    stack: ['Python', 'Celery', 'Redis', 'EC2 Windows Server', 'S3', 'CloudWatch', 'Slack'],
+    caseStudy: {
+      problemLabel: '프로젝트 목표',
+      problem: [
+        '회사 설립 시점부터 각종 SmartA ERP 작업을 자동화하는 서비스 구축',
+        '초기 손익 데이터 제공 서비스에서 시작해 회사 성장에 맞춰 자동화 대상 업무를 지속적으로 확대',
+      ],
+      ownership: [
+        '재무정보 추출, 급여 입력, 세무 증명서 PDF 출력과 SmartA 데이터 수집을 자동화하는 봇의 개발·개선·운영을 전담했습니다.',
+      ],
+      outcomes: [
+        '수임사의 손익 데이터를 제공하는 초기 서비스를 통해 고객 확보에 기여',
+        '급여 입력 등 다양한 ERP 업무로 자동화 범위를 확대하며 회사의 서비스 확장에 기여',
+        'SmartA 업데이트 종료에 맞춰 대상 업무 전체를 세무사랑 기반으로 이전',
+      ],
+    },
+  },
+  {
+    period: '2023.01 — 2026.07',
+    title: '세무사랑 ERP API 연동',
+    work: [
+      'SmartA에서 수행하던 ERP 업무를 세무사랑 API 기반으로 이전',
+    ],
+    stack: ['Python 3.6 32-bit', 'CPython', 'C++ DLL API', 'Celery', 'Redis', 'Windows UI Automation', 'EC2 Windows Server'],
+    caseStudy: {
+      problem: [
+        'SmartA에서 수행하던 ERP 업무를 세무사랑 환경으로 이전할 필요',
+        '제공된 DLL을 로드할 수 있는 최신 Python 환경이 3.6 32-bit여서 기존 애플리케이션에서 직접 호출할 수 없는 제약',
+        '데이터 조회·저장은 API로 가능했지만 일부 API는 실제 ERP 화면 실행이 필수',
+      ],
+      ownership: [
+        'PM과 함께 필요한 API와 파라미터를 정의하고 세무사랑 측에 전달할 개발 요청서를 작성했습니다. DLL 호출 애플리케이션 개발과 기존 서비스 연동, UI 자동화를 전담했습니다.',
+      ],
+      flow: [
+        'ERP 데이터 조회·저장 작업은 세무사랑 API로 처리하고 화면이 필요한 기능만 UI 자동화로 보완',
+        'C++ DLL을 로드할 수 있는 Python 3.6 32-bit 전용 CPython 애플리케이션을 별도로 구성',
+        '기존 애플리케이션에서 어댑터를 통해 DLL 호출 애플리케이션의 Celery 태스크를 요청',
+        'DLL 호출 앱의 작업을 기존 앱의 큐와 분리해 Windows 로컬 Redis 큐와 Celery 워커에서 처리',
+        '로그인 태스크 실행 후 필요한 경우 UI 자동화를 수행하고, 이어서 API 호출 태스크를 실행',
+      ],
+      outcomes: [
+        'SmartA 업데이트 종료에 대응해 기존 ERP 업무 전체를 세무사랑 환경으로 이전',
+      ],
+    },
+  },
+  {
     period: '2026.03 — 2026.06',
     title: '내부 CS·운영 지원 AI 에이전트 개발',
     work: [
@@ -114,61 +165,6 @@ export const projects: Project[] = [
     },
   },
   {
-    period: '2026.06 — 2026.07',
-    title: 'Slack·카카오톡 상담 서비스 DB 설계 및 마이그레이션',
-    work: [
-      'Redis 기반 채팅 연동 정보를 PostgreSQL로 이전하고 채팅 메시지 적재·조회 기능 개발',
-    ],
-    stack: ['Python', 'PostgreSQL', 'Redis', 'SQLAlchemy'],
-    caseStudy: {
-      problemLabel: '개선 목표',
-      problem: [
-        'Redis에 저장하던 Slack·카카오톡 채팅 연동 정보를 관계형 데이터 모델로 재설계',
-        '채팅 메시지를 저장하고 사용자별 연동 정보와 메시지를 조회할 수 있는 구조 마련',
-      ],
-      ownership: [
-        '채팅 연동 정보의 DB 설계와 기존 Redis 데이터 마이그레이션, 채팅 메시지 적재 및 사용자별 조회 기능 개발을 담당했습니다.',
-      ],
-      flow: [
-        'Redis에 저장된 채팅 연동 정보를 PostgreSQL의 관계형 데이터 모델로 재설계',
-        '기존 Redis 데이터를 PostgreSQL로 마이그레이션한 뒤 상담 서비스를 재개',
-        '채팅 메시지를 DB에 적재하도록 구현',
-        'Slack·카카오톡 사용자별로 연동 정보와 메시지 데이터를 쿼리할 수 있도록 구성',
-      ],
-      outcomes: [
-        '채팅 연동 정보를 PostgreSQL로 이전하고 Slack·카카오톡 사용자별 연동 정보·메시지 조회 기능 구현',
-      ],
-    },
-  },
-  {
-    period: '2023.01 — 2026.07',
-    title: '세무사랑 ERP API 연동',
-    work: [
-      'SmartA에서 수행하던 ERP 업무를 세무사랑 API 기반으로 이전',
-    ],
-    stack: ['Python 3.6 32-bit', 'CPython', 'C++ DLL API', 'Celery', 'Redis', 'Windows UI Automation', 'EC2 Windows Server'],
-    caseStudy: {
-      problem: [
-        'SmartA에서 수행하던 ERP 업무를 세무사랑 환경으로 이전할 필요',
-        '제공된 DLL을 로드할 수 있는 최신 Python 환경이 3.6 32-bit여서 기존 애플리케이션에서 직접 호출할 수 없는 제약',
-        '데이터 조회·저장은 API로 가능했지만 일부 API는 실제 ERP 화면 실행이 필수',
-      ],
-      ownership: [
-        'PM과 함께 필요한 API와 파라미터를 정의하고 세무사랑 측에 전달할 개발 요청서를 작성했습니다. DLL 호출 애플리케이션 개발과 기존 서비스 연동, UI 자동화를 전담했습니다.',
-      ],
-      flow: [
-        'ERP 데이터 조회·저장 작업은 세무사랑 API로 처리하고 화면이 필요한 기능만 UI 자동화로 보완',
-        'C++ DLL을 로드할 수 있는 Python 3.6 32-bit 전용 CPython 애플리케이션을 별도로 구성',
-        '기존 애플리케이션에서 어댑터를 통해 DLL 호출 애플리케이션의 Celery 태스크를 요청',
-        'DLL 호출 앱의 작업을 기존 앱의 큐와 분리해 Windows 로컬 Redis 큐와 Celery 워커에서 처리',
-        '로그인 태스크 실행 후 필요한 경우 UI 자동화를 수행하고, 이어서 API 호출 태스크를 실행',
-      ],
-      outcomes: [
-        'SmartA 업데이트 종료에 대응해 기존 ERP 업무 전체를 세무사랑 환경으로 이전',
-      ],
-    },
-  },
-  {
     period: '2025.08',
     title: '수임 정보 저장·조회 구조 개선 — DynamoDB에서 PostgreSQL로 전환',
     work: [
@@ -194,25 +190,29 @@ export const projects: Project[] = [
     },
   },
   {
-    period: '2017.04 — 2023.07',
-    title: '더존 SmartA ERP 자동화 봇 개발',
+    period: '2026.06 — 2026.07',
+    title: 'Slack·카카오톡 상담 서비스 DB 설계 및 마이그레이션',
     work: [
-      '회사 설립 단계부터 각종 SmartA ERP 작업을 자동화하는 시스템 개발',
+      'Redis 기반 채팅 연동 정보를 PostgreSQL로 이전하고 채팅 메시지 적재·조회 기능 개발',
     ],
-    stack: ['Python', 'Celery', 'Redis', 'EC2 Windows Server', 'S3', 'CloudWatch', 'Slack'],
+    stack: ['Python', 'PostgreSQL', 'Redis', 'SQLAlchemy'],
     caseStudy: {
-      problemLabel: '프로젝트 목표',
+      problemLabel: '개선 목표',
       problem: [
-        '회사 설립 시점부터 각종 SmartA ERP 작업을 자동화하는 서비스 구축',
-        '초기 손익 데이터 제공 서비스에서 시작해 회사 성장에 맞춰 자동화 대상 업무를 지속적으로 확대',
+        'Redis에 저장하던 Slack·카카오톡 채팅 연동 정보를 관계형 데이터 모델로 재설계',
+        '채팅 메시지를 저장하고 사용자별 연동 정보와 메시지를 조회할 수 있는 구조 마련',
       ],
       ownership: [
-        '재무정보 추출, 급여 입력, 세무 증명서 PDF 출력과 SmartA 데이터 수집을 자동화하는 봇의 개발·개선·운영을 전담했습니다.',
+        '채팅 연동 정보의 DB 설계와 기존 Redis 데이터 마이그레이션, 채팅 메시지 적재 및 사용자별 조회 기능 개발을 담당했습니다.',
+      ],
+      flow: [
+        'Redis에 저장된 채팅 연동 정보를 PostgreSQL의 관계형 데이터 모델로 재설계',
+        '기존 Redis 데이터를 PostgreSQL로 마이그레이션한 뒤 상담 서비스를 재개',
+        '채팅 메시지를 DB에 적재하도록 구현',
+        'Slack·카카오톡 사용자별로 연동 정보와 메시지 데이터를 쿼리할 수 있도록 구성',
       ],
       outcomes: [
-        '수임사의 손익 데이터를 제공하는 초기 서비스를 통해 고객 확보에 기여',
-        '급여 입력 등 다양한 ERP 업무로 자동화 범위를 확대하며 회사의 서비스 확장에 기여',
-        'SmartA 업데이트 종료에 맞춰 대상 업무 전체를 세무사랑 기반으로 이전',
+        '채팅 연동 정보를 PostgreSQL로 이전하고 Slack·카카오톡 사용자별 연동 정보·메시지 조회 기능 구현',
       ],
     },
   },
@@ -259,22 +259,23 @@ export const projects: Project[] = [
 ];
 
 export const skills = [
-  ['Backend', 'Python, Django, Flask, SQLAlchemy, Pydantic, REST API'],
-  ['Data', 'PostgreSQL, RDS, DynamoDB, S3, Data Modeling'],
-  ['Async / Messaging', 'Celery, Redis, SQS'],
+  ['Python / Async', 'Python, Celery, Redis, SQS, Pydantic, Flower'],
+  ['Automation', 'Web Scraping, Windows UI Automation, C++ DLL API'],
   ['AWS', 'ECS Fargate, EC2, Lambda, ElastiCache, CloudWatch'],
   ['Infra / CI', 'Docker, Terraform, GitHub Actions, Linux, Windows Server'],
-  ['Integration', 'Web Scraping, C++ DLL API, Google API, Slack, KakaoTalk, Claude Agent SDK'],
+  ['Data', 'PostgreSQL, RDS, DynamoDB, S3, SQLAlchemy, Data Modeling'],
+  ['Integration', 'Google API, Slack, KakaoTalk, Claude Agent SDK'],
+  ['Web API', 'Django, Flask, REST API'],
 ];
 
 
 export const profile = {
   name: '이동호',
   role: 'Python Backend Developer',
-  intro: '9년 동안 Python으로 웹 백엔드, 비동기 작업 시스템과 데이터 수집 서비스를 개발했습니다. Django·Flask API부터 Celery 작업 처리, AWS 인프라, 세무 신고·ERP 연동과 내부 운영용 AI 에이전트까지 담당했습니다.',
+  intro: '9년간 Python으로 세무 자료 수집과 신고, ERP 업무를 자동화했습니다. 주로 Celery 기반 비동기 워커를 개발하고 AWS에서 운영했으며, 사내 문의에 답하는 AI 에이전트도 만들었습니다.',
   target: 'Python Backend',
   period: '2017.04 — 2026.07',
-  specialties: '웹 백엔드 · 비동기 처리 · 데이터 수집',
+  specialties: '비동기 처리 · 데이터 수집 · ERP 자동화',
   company: '혜움랩스',
   position: 'Python 개발자 · 정규직',
   education: '세종대학교 경영학과',
@@ -287,12 +288,12 @@ export const profile = {
 };
 
 export const careerHighlights = [
-  'Django·Flask 기반 웹 백엔드 개발과 세무 데이터 조회 API 구현',
-  'Celery·Redis 기반 비동기 작업 시스템을 개발해 세무 자료 수집과 신고 자동화',
-  '수임 정보와 상담 서비스의 데이터 모델 설계 및 PostgreSQL 전환',
-  '더존 SmartA 업무 자동화 및 C++ DLL과 화면 자동화를 활용한 세무사랑 ERP 연동',
+  '세무 자료 수집과 신고를 처리하는 Celery·Redis 기반 비동기 워커 개발 및 운영',
+  '더존 SmartA에서 재무정보 추출, 급여 입력, 세무 증명서 출력 자동화',
+  'C++ DLL 연동과 화면 자동화로 기존 ERP 업무를 세무사랑으로 이전',
+  '스크래핑 워커를 Linux·ECS Fargate로 이전하고 인프라 구축과 배포 자동화',
   'Slack 상담 이력과 소스 코드, 내부 API를 활용하는 CS·운영 지원 AI 에이전트 개발',
-  'Docker·Terraform·GitHub Actions로 ECS Fargate 인프라 구축 및 배포 자동화',
+  '수임 정보와 상담 데이터의 PostgreSQL 전환 및 Django 기반 수임 정보 조회 API 개발',
 ];
 
 export const portfolio = { profile, projects, skills, careerHighlights };

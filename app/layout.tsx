@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://dongho-lee-portfolio.loqbzes.chatgpt.site'),
   title: '이동호 | Python Backend Developer',
   description:
-    'Python, Django, Celery, AWS를 사용한 이동호의 경력과 프로젝트 포트폴리오입니다.',
+    'Python과 Celery로 비동기 워커를 개발하고 세무 자료 수집·신고와 ERP 업무를 자동화한 이동호의 포트폴리오입니다.',
   openGraph: {
     title: '이동호 | Python Backend Engineer',
     description: 'Python 백엔드 개발 경력 및 프로젝트',
