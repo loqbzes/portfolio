@@ -76,7 +76,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .intro dl { margin: 0; border-top: 1px solid var(--text); }
 .intro dl div { padding: 15px 0; display: grid; grid-template-columns: 100px 1fr; gap: 20px; border-bottom: 1px solid var(--line); }
 .intro dt { color: var(--muted); font-size: .875rem; }
-.intro dd { margin: 0; font-size: .875rem; font-weight: 650; }
+.intro dd { margin: 0; font-size: .875rem; font-weight: 650; word-break: keep-all; text-wrap: balance; }
 
 .summary, .projects, .skills, .education {
   padding: 110px 0;
@@ -197,6 +197,7 @@ footer { min-height: 90px; padding: 20px max(32px, calc((100vw - 1180px) / 2)); 
 }
 
 @media (max-width: 520px) {
+  .intro dl div { grid-template-columns: 68px 1fr; gap: 12px; }
   .employment-heading, .education-content > div { align-items: flex-start; flex-direction: column; gap: 10px; }
   .skill-table div { grid-template-columns: 1fr; gap: 8px; }
   .result { grid-template-columns: 1fr; gap: 7px; }
