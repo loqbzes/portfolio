@@ -186,10 +186,9 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
   }
 
   newPage();
-  y -= 7;
-  paragraph('PORTFOLIO', { size: 57, bold: true, gap: 1 });
+  paragraph('PORTFOLIO', { size: 51, bold: true, gap: 1 });
   page.drawRectangle({ x: MARGIN, y: y - 5, width: CONTENT, height: 7, color: ACCENT });
-  y -= 24;
+  y -= 20;
   paragraph(`${data.profile.name} | ${data.profile.role}`, { size: 15, bold: true, gap: 10 });
   paragraph(data.profile.intro, { size: 11, gap: 10 });
   paragraph(`${data.profile.company} · ${data.profile.position} | ${data.profile.period}`, { size: 10, bold: true });
@@ -197,12 +196,12 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
   cards([{ label: '경력 요약', items: data.careerHighlights }], PANEL);
   heading('기술', data.skills[0]?.join(' : '));
   for (const [category, items] of data.skills) {
-    const height = Math.max(23, measure(items, { size: 9, width: CONTENT - 117, gap: 7 }));
+    const height = Math.max(20, measure(items, { size: 9, width: CONTENT - 117, gap: 6 }));
     ensure(height);
     const top = y;
     paragraph(category, { size: 8.5, bold: true, width: 111, gap: 0 });
     y = top;
-    paragraph(items, { size: 9, indent: 117, gap: 7 });
+    paragraph(items, { size: 9, indent: 117, gap: 6 });
     y = top - height;
     page.drawLine({ start: { x: MARGIN, y: y + 3 }, end: { x: WIDTH - MARGIN, y: y + 3 }, color: LINE, thickness: .5 });
   }
