@@ -67,8 +67,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .intro-grid > p {
   max-width: 650px;
   margin: 0;
-  font-size: clamp(1.3rem, 2.2vw, 2rem);
-  font-weight: 570;
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  font-weight: 500;
   line-height: 1.55;
   letter-spacing: -.035em;
   word-break: keep-all;

@@ -271,7 +271,7 @@ export const skills = [
 export const profile = {
   name: '이동호',
   role: 'Python Backend Developer',
-  intro: '9년간 Python으로 세무 업무를 자동화하고 웹 백엔드를 개발했습니다. 스크래핑 워커를 Linux와 ECS Fargate로 이전해 고객의 업무 시작 전에 부가세 자료 수집을 마쳤습니다.',
+  intro: '9년 동안 Python으로 웹 백엔드, 비동기 작업 시스템과 데이터 수집 서비스를 개발했습니다. Django·Flask API부터 Celery 작업 처리, AWS 인프라, 세무 신고·ERP 연동과 내부 운영용 AI 에이전트까지 담당했습니다.',
   target: 'Python Backend',
   period: '2017.04 — 2026.07',
   specialties: '웹 백엔드 · 비동기 처리 · 데이터 수집',
@@ -287,13 +287,12 @@ export const profile = {
 };
 
 export const careerHighlights = [
-  'Celery·Redis 기반 세무 스크래핑 워커의 최대 동시 실행 수를 8건에서 40건으로 확대',
-  'PM·웹 개발자와 수집 요건 검토, 태스크 입력 규격 정의 및 성공·실패 콜백 API 연동',
-  'Pydantic으로 세목별 데이터 검증, 성공·실패 경로별 태스크 테스트 및 GitHub PR 리뷰',
-  'Docker·Terraform·GitHub Actions로 ECS Fargate 인프라 구축 및 배포 자동화',
-  'Django·Flask API 개발 및 수임·상담 데이터의 PostgreSQL 전환',
-  'Windows 전용 C++ DLL 연동과 UI 자동화로 세무사랑 ERP 업무 이전',
+  'Django·Flask 기반 웹 백엔드 개발과 세무 데이터 조회 API 구현',
+  'Celery·Redis 기반 비동기 작업 시스템을 개발해 세무 자료 수집과 신고 자동화',
+  '수임 정보와 상담 서비스의 데이터 모델 설계 및 PostgreSQL 전환',
+  '더존 SmartA 업무 자동화 및 C++ DLL과 화면 자동화를 활용한 세무사랑 ERP 연동',
   'Slack 상담 이력과 소스 코드, 내부 API를 활용하는 CS·운영 지원 AI 에이전트 개발',
+  'Docker·Terraform·GitHub Actions로 ECS Fargate 인프라 구축 및 배포 자동화',
 ];
 
 export const portfolio = { profile, projects, skills, careerHighlights };
