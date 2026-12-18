@@ -278,7 +278,7 @@ export const skills = [
 export const profile = {
   name: '이동호',
   role: 'Python Backend Developer',
-  intro: '9년간 Python으로 세무 자료 수집과 신고, ERP 업무를 자동화했습니다. 주로 Celery 기반 비동기 워커를 개발하고 AWS에서 운영했으며, 사내 문의에 답하는 AI 에이전트도 만들었습니다.',
+  intro: '9년간 Python 기반의 백엔드 서비스를 개발하고 운영했습니다. Celery·Redis를 활용한 비동기 작업 시스템과 Django·Flask 기반 웹 API를 개발했으며, PostgreSQL 데이터 모델 설계부터 AWS 인프라 구축, 배포 자동화와 장애 대응까지 담당했습니다.',
   target: 'Python Backend',
   period: '2017.04 — 2026.07',
   specialties: '비동기 처리 · 데이터 수집 · ERP 자동화',

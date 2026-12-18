@@ -100,10 +100,10 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
   }
 
   // Measured panels keep the site's visual hierarchy without rasterizing text.
-  function cards(groups: { label: string; items: string[] }[], fill = WHITE, metrics = false) {
+  function cards(groups: { label: string; items: string[] }[], fill = WHITE, metrics = false, itemGap = 5) {
     const gutter = 12;
     const width = (CONTENT - gutter * (groups.length - 1)) / groups.length;
-    const options = { size: metrics ? 15 : 10, bold: metrics, width: width - 28, gap: 5 };
+    const options = { size: metrics ? 15 : 10, bold: metrics, width: width - 28, gap: itemGap };
     const labelOptions = { bold: !metrics, size: metrics ? 8.5 : 10, color: metrics ? MUTED : INK, width: width - 28, gap: 7 };
     const height = 16 + Math.max(...groups.map(group =>
       measure(group.label, labelOptions) + group.items.reduce((sum, text) => sum + measure(text, options), 0)
@@ -193,7 +193,7 @@ export async function createPortfolioPdf(data: Portfolio, fonts: Fonts) {
   paragraph(data.profile.intro, { size: 11, gap: 10 });
   paragraph(`${data.profile.company} · ${data.profile.position} | ${data.profile.period}`, { size: 10, bold: true });
   paragraph(`지원 분야: ${data.profile.target} / 주요 분야: ${data.profile.specialties}`, { size: 9, color: MUTED });
-  cards([{ label: '경력 요약', items: data.careerHighlights }], PANEL);
+  cards([{ label: '경력 요약', items: data.careerHighlights }], PANEL, false, 3);
   heading('기술', data.skills[0]?.join(' : '));
   for (const [category, items] of data.skills) {
     const height = Math.max(20, measure(items, { size: 9, width: CONTENT - 117, gap: 6 }));
